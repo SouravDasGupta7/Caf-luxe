@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caféluxe - Home</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <i class="fas fa-coffee coffee-icon"></i>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#profileModal"
+                >Profile</a
+              >
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#gallery">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#events">Events</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+            <li class="nav-item">
+              <a class="nav-link cart-nav-link" href="#" id="cartNavLink">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartBadge" class="cart-badge">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#authModal"
+                data-form="login"
+                >Login</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#authModal"
+                data-form="register"
+                >Register</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="modal fade"
+      id="authModal"
+      tabindex="-1"
+      aria-labelledby="authModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="authModalLabel">Login</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="loginForm" class="auth-form" style="display: none">
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="loginEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="loginPassword"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary w-100 btn-login-white"
+              >
+                Login
+              </button>
+              <p class="text-center mt-3">
+                Don't have an account?
+                <a href="#" class="switch-form" data-form="register"
+                  >Register</a
+                >
+              </p>
+            </form>
+            <form id="registerForm" class="auth-form" style="display: none">
+              <div class="mb-3">
+                <label for="regName" class="form-label">Name</label>
+                <input type="text" class="form-control" id="regName" required />
+              </div>
+              <div class="mb-3">
+                <label for="regEmail" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="regEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="regPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="regPassword"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="regConfirmPassword" class="form-label"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="regConfirmPassword"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary w-100 btn-register-white"
+              >
+                Register
+              </button>
+              <p class="text-center mt-3">
+                Already have an account?
+                <a href="#" class="switch-form" data-form="login">Login</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="profileModal"
+      tabindex="-1"
+      aria-labelledby="profileModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="profileModalLabel">User Profile</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="profileDetails" style="color: #fff">
+              <h5>Welcome, <span id="profileName">Guest</span></h5>
+              <p>
+                <strong>Email:</strong>
+                <span id="profileEmail">Not logged in</span>
+              </p>
+              <p><strong>Phone:</strong> <span id="profilePhone">N/A</span></p>
+              <p>
+                <strong>Address:</strong> <span id="profileAddress">N/A</span>
+              </p>
+              <button class="btn btn-primary" id="editProfileBtn">
+                Edit Profile
+              </button>
+            </div>
+            <form id="profileForm" style="display: none">
+              <div class="mb-3">
+                <label for="editName" class="form-label">Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="editName"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="editEmail" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="editEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="editPhone" class="form-label">Phone</label>
+                <input type="text" class="form-control" id="editPhone" />
+              </div>
+              <div class="mb-3">
+                <label for="editAddress" class="form-label">Address</label>
+                <input type="text" class="form-control" id="editAddress" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-save-white">
+                Save Changes
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelEditBtn"
+                style="color: #fff"
+              >
+                Cancel
+              </button>
+            </form>
+            <div class="mt-4" style="color: #fff">
+              <h5>Order History</h5>
+              <div id="orderHistory"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Cart Page (shown after clicking Add to Cart or the cart icon) ===== -->
+    <div id="cartPage" class="cart-page">
+      <div class="cart-page-inner">
+        <div class="cart-page-header">
+          <h2><i class="fas fa-shopping-cart me-2"></i>Your Cart</h2>
+          <button
+            type="button"
+            class="btn-close-cart"
+            id="closeCartBtn"
+            aria-label="Close cart"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div id="cartItemsContainer" class="cart-items-container">
+         
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartTotalAmount">$0.00</span>
+        </div>
+
+        <div
+          id="cartPaymentSection"
+          class="cart-payment-section"
+          style="display: none"
+        >
+          <h4 class="mb-3 mt-4">Choose Payment Method</h4>
+          <div class="payment-method-tabs">
+            <label class="payment-tab active-tab" id="bkashTab">
+              <input type="radio" name="paymentMethod" value="bkash" checked />
+              <span><i class="fas fa-mobile-alt"></i> bKash</span>
+            </label>
+            <label class="payment-tab" id="nagadTab">
+              <input type="radio" name="paymentMethod" value="nagad" />
+              <span><i class="fas fa-mobile-alt"></i> Nagad</span>
+            </label>
+            <label class="payment-tab" id="bankTab">
+              <input type="radio" name="paymentMethod" value="bank" />
+              <span><i class="fas fa-university"></i> Bank</span>
+            </label>
+          </div>
+
+          <form id="cartPaymentForm">
+            <div class="payment-fields" id="bkashFields">
+              <label for="cartBkashNumber" class="form-label"
+                >bKash Number</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="cartBkashNumber"
+                placeholder="01XXXXXXXXX"
+              />
+            </div>
+            <div class="payment-fields" id="nagadFields" style="display: none">
+              <label for="cartNagadNumber" class="form-label"
+                >Nagad Number</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="cartNagadNumber"
+                placeholder="01XXXXXXXXX"
+              />
+            </div>
+            <div class="payment-fields" id="bankFields" style="display: none">
+              <label for="bankAccountName" class="form-label"
+                >Account Holder Name</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="bankAccountName"
+                placeholder="Account Holder Name"
+              />
+              <label for="bankAccountNumber" class="form-label"
+                >Account Number</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="bankAccountNumber"
+                placeholder="Account Number"
+              />
+              <label for="bankNameInput" class="form-label">Bank Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="bankNameInput"
+                placeholder="Bank Name"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-2">
+              Pay Now
+            </button>
+          </form>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-light w-100 mt-4"
+          id="continueShoppingBtn"
+        >
+          <i class="fas fa-arrow-left me-1"></i> Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== Product Details Page ===== -->
+    <div id="productDetailsPage" class="product-details-page">
+      <div class="product-details-inner">
+        <button
+          type="button"
+          class="btn-close-cart"
+          id="closeDetailsBtn"
+          aria-label="Close product details"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="product-details-content">
+          <img id="detailsImage" src="" alt="" class="product-details-img" />
+          <div class="product-details-info">
+            <span id="detailsCategory" class="details-category-badge"></span>
+            <h2 id="detailsTitle"></h2>
+            <p id="detailsPrice" class="details-price"></p>
+            <p id="detailsDescription" class="details-description"></p>
+            <div class="details-qty-controls">
+              <button
+                type="button"
+                class="btn btn-outline-light"
+                id="detailsQtyMinus"
+              >
+                -
+              </button>
+              <span id="detailsQtyValue">1</span>
+              <button
+                type="button"
+                class="btn btn-outline-light"
+                id="detailsQtyPlus"
+              >
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary w-100 mt-2"
+              id="detailsAddToCartBtn"
+            >
+              <i class="fas fa-cart-plus me-1"></i> Add to Cart
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-light w-100 mt-2"
+              id="backToShopBtn"
+            >
+              <i class="fas fa-arrow-left me-1"></i> Back
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section
+      id="home"
+      class="hero-section d-flex align-items-center justify-content-center text-center text-white"
+    >
+      <div class="container">
+        <h1>Welcome to Caféluxe</h1>
+        <p>Your cozy spot for the finest brews and treats.</p>
+        <a href="#menu" class="btn btn-primary btn-lg">Explore Menu</a>
+      </div>
+    </section>
+
+    <section class="features py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Why Choose Us?</h2>
+        <div class="row text-center">
+          <div class="col-md-4">
+            <img
+              src="image/8.jpeg"
+              alt="Fresh Coffee"
+              class="img-fluid mb-3 rounded-circle border-brown"
+            />
+            <h3>Fresh Brews</h3>
+            <p>Handcrafted coffee from the best beans around the world.</p>
+          </div>
+          <div class="col-md-4">
+            <img
+              src="image/9.jpeg"
+              alt="Delicious Pastries"
+              class="img-fluid mb-3 rounded-circle border-brown"
+            />
+            <h3>Delicious Pastries</h3>
+            <p>Freshly baked goods to pair perfectly with your drink.</p>
+          </div>
+          <div class="col-md-4">
+            <img
+              src="image/10.jpeg"
+              alt="Cozy Atmosphere"
+              class="img-fluid mb-3 rounded-circle border-brown"
+            />
+            <h3>Cozy Atmosphere</h3>
+            <p>Relax in our warm and inviting space with free Wi-Fi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">What Our Customers Say</h2>
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="image/p2.jpeg" alt="Sarah Johnson" />
+              <p>
+                "The latte here is the best I've ever had—smooth, rich, and
+                perfectly balanced. The ambiance makes it a perfect spot to
+                unwind!"
+              </p>
+              <h5>- Sarah Johnson</h5>
+            </div>
+            <div class="swiper-slide">
+              <img src="image/p1.jpeg" alt="Michael Lee" />
+              <p>
+                "I love the variety of pastries! The croissant paired with their
+                espresso is a heavenly combo. Highly recommend!"
+              </p>
+              <h5>- Michael Lee</h5>
+            </div>
+            <div class="swiper-slide">
+              <img src="image/p4.jpeg" alt="Emily Chen" />
+              <p>
+                "Such a cozy place with amazing coffee. The staff is super
+                friendly, and the Wi-Fi is a bonus for working remotely."
+              </p>
+              <h5>- Emily Chen</h5>
+            </div>
+            <div class="swiper-slide">
+              <img src="image/p3.jpeg" alt="David Patel" />
+              <p>
+                "The coffee tasting night was incredible! Learned so much and
+                enjoyed every sip. Can't wait for the next event!"
+              </p>
+              <h5>- David Patel</h5>
+            </div>
+            <div class="swiper-slide">
+              <img src="image/p5.jpeg" alt="Lisa Kim" />
+              <p>
+                "Great spot for a quick break. The cappuccino art is stunning,
+                and the service is top-notch. I'll be back!"
+              </p>
+              <h5>- Lisa Kim</h5>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Our Menu</h2>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card mb-4 bg-coffee">
+              <img
+                src="image/Espresso.jpeg"
+                class="card-img-top clickable-product-img"
+                alt="Espresso"
+                data-product="Espresso"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Espresso</h5>
+                <p class="card-text">$3.00 - Bold and rich single shot.</p>
+                <button
+                  class="btn btn-outline-light btn-sm view-details"
+                  data-product="Espresso"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card mb-4 bg-coffee">
+              <img
+                src="image/Latte coffe cup.jpeg"
+                class="card-img-top clickable-product-img"
+                alt="Latte"
+                data-product="Latte"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Latte</h5>
+                <p class="card-text">
+                  $4.50 - Creamy espresso with steamed milk.
+                </p>
+                <button
+                  class="btn btn-outline-light btn-sm view-details"
+                  data-product="Latte"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card mb-4 bg-coffee">
+              <img
+                src="image/Cappuccino.jpeg"
+                class="card-img-top clickable-product-img"
+                alt="Cappuccino"
+                data-product="Cappuccino"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Cappuccino</h5>
+                <p class="card-text">
+                  $4.00 - Equal parts espresso, milk, and foam.
+                </p>
+                <button
+                  class="btn btn-outline-light btn-sm view-details"
+                  data-product="Cappuccino"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card mb-4 bg-coffee">
+              <img
+                src="image/Croissant.jpeg"
+                class="card-img-top clickable-product-img"
+                alt="Croissant"
+                data-product="Croissant"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Croissant</h5>
+                <p class="card-text">
+                  $2.50 - Buttery and flaky, freshly baked.
+                </p>
+                <button
+                  class="btn btn-outline-light btn-sm view-details"
+                  data-product="Croissant"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">About Us</h2>
+        <p class="text-center">
+          Caféluxe is a family-owned coffee shop dedicated to providing the best
+          coffee experience. Established in 2020, we source our beans from
+          sustainable farms and craft each cup with love.
+        </p>
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <img
+              src="image/coffeshop.jpeg"
+              class="img-fluid img-larger rounded"
+              alt="Our Shop"
+            />
+          </div>
+          <div class="col-md-6">
+            <h3>Our Mission</h3>
+            <p>
+              To create a welcoming space where people can enjoy high-quality
+              coffee and connect with others.
+            </p>
+            <h3>Our Story</h3>
+            <p>
+              Founded by coffee enthusiasts, Caféluxe started as a small dream
+              to share our passion for exceptional coffee. Today, we’re proud to
+              be a community hub for coffee lovers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="blog py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Our Blog</h2>
+        <div class="row">
+          <div class="col-md-4 blog-post">
+            <div class="card">
+              <img
+                src="image/b1.jpeg"
+                class="card-img-top"
+                alt="Coffee Origins"
+              />
+              <div class="card-body">
+                <h5 class="card-title">The Origins of Coffee</h5>
+                <p class="card-text">
+                  Discover the history of coffee, from its roots in Ethiopia to
+                  its global journey. Learn about the beans we use at Caféluxe.
+                </p>
+                <a href="#" class="btn btn-primary">Read More</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 blog-post">
+            <div class="card">
+              <img
+                src="image/b2.jpeg"
+                class="card-img-top"
+                alt="Brewing Tips"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Top 5 Brewing Tips</h5>
+                <p class="card-text">
+                  Master your home brewing with our expert tips on grind size,
+                  water temperature, and more.
+                </p>
+                <a href="#" class="btn btn-primary">Read More</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 blog-post">
+            <div class="card">
+              <img
+                src="image/b3.jpeg"
+                class="card-img-top"
+                alt="Coffee Pairings"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Perfect Coffee Pairings</h5>
+                <p class="card-text">
+                  Explore the best pastries and snacks to pair with your
+                  favorite coffee drinks.
+                </p>
+                <a href="#" class="btn btn-primary">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Gallery</h2>
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <img src="image/g1.jpeg" class="gallery-img" alt="Coffee Shop" />
+          </div>
+          <div class="col-md-4 mb-4">
+            <img src="image/g2.jpeg" class="gallery-img" alt="Barista" />
+          </div>
+          <div class="col-md-4 mb-4">
+            <img src="image/g3.jpeg" class="gallery-img" alt="Coffee Art" />
+          </div>
+          <div class="col-md-4 mb-4">
+            <img src="image/g4.jpeg" class="gallery-img" alt="Pastries" />
+          </div>
+          <div class="col-md-4 mb-4">
+            <img src="image/g5.jpeg" class="gallery-img" alt="Customers" />
+          </div>
+          <div class="col-md-4 mb-4">
+            <img src="image/g7.jpeg" class="gallery-img" alt="Interior" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="events py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Upcoming Events</h2>
+        <div class="row">
+          <div class="col-md-4 event-card">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Coffee Tasting Night</h5>
+                <p class="card-text">
+                  Join us on October 10, 2025, at 6 PM for an exclusive coffee
+                  tasting event. Sample our new blends!
+                </p>
+                <a href="#" class="btn btn-primary">RSVP</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 event-card">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Live Music Evening</h5>
+                <p class="card-text">
+                  Enjoy live acoustic music on October 15, 2025, at 7 PM. Bring
+                  your friends!
+                </p>
+                <a href="#" class="btn btn-primary">RSVP</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 event-card">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Barista Workshop</h5>
+                <p class="card-text">
+                  Learn latte art on October 20, 2025, at 5 PM. Limited spots
+                  available!
+                </p>
+                <a href="#" class="btn btn-primary">RSVP</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="shop py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Shop Our Products</h2>
+        <div class="row">
+          <div class="col-md-4 shop-item">
+            <div class="card mb-4 bg-coffee">
+              <img
+                src="image/s1.jpeg"
+                class="card-img-top clickable-product-img"
+                alt="Coffee Beans"
+                data-product="House Blend Beans"
+              />
+              <div class="card-body">
+                <h5 class="card-title">House Blend Beans</h5>
+                <p class="card-text">
+                  $12.00 - 1lb bag of our signature blend.
+                </p>
+                <button
+                  class="btn btn-outline-light btn-sm view-details"
+                  data-product="House Blend Beans"
+                >
+                  View Details
+                </button>
+                <button
+                  class="btn btn-primary add-to-cart"
+                  data-product="House Blend Beans"
+                  data-price="12.00"
+                  data-image="image/s1.jpeg"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 shop-item">
+            <div class="card mb-4 bg-coffee">
+              <img
+                src="image/s2.jpeg"
+                class="card-img-top clickable-product-img"
+                alt="Coffee Mug"
+                data-product="Caféluxe Mug"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Caféluxe Mug</h5>
+                <p class="card-text">$8.00 - Ceramic mug with our logo.</p>
+                <button
+                  class="btn btn-outline-light btn-sm view-details"
+                  data-product="Caféluxe Mug"
+                >
+                  View Details
+                </button>
+                <button
+                  class="btn btn-primary add-to-cart"
+                  data-product="Caféluxe Mug"
+                  data-price="8.00"
+                  data-image="image/s2.jpeg"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 shop-item">
+            <div class="card mb-4 bg-coffee">
+              <img
+                src="image/s3.jpeg"
+                class="card-img-top clickable-product-img"
+                alt="Gift Card"
+                data-product="Gift Card"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Gift Card</h5>
+                <p class="card-text">$25.00 - Perfect for coffee lovers.</p>
+                <button
+                  class="btn btn-outline-light btn-sm view-details"
+                  data-product="Gift Card"
+                >
+                  View Details
+                </button>
+                <button
+                  class="btn btn-primary add-to-cart"
+                  data-product="Gift Card"
+                  data-price="25.00"
+                  data-image="image/s3.jpeg"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="coffee-cup"></div>
+      <div class="steam"></div>
+      <div class="container">
+        <div class="contact-content">
+          <h2>Get in Touch</h2>
+          <form id="contactForm">
+            <div class="mb-3">
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                placeholder="Your Name"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                placeholder="Your Email"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <textarea
+                class="form-control"
+                id="message"
+                rows="4"
+                placeholder="Your Message"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+          <div class="contact-details mt-4">
+            <p>
+              <strong>Visit Us:</strong> 123 Coffee Lane, Brew City, CA 90210
+            </p>
+            <p>
+              <strong>Hours:</strong> Mon-Fri: 7 AM - 7 PM | Sat-Sun: 8 AM - 6
+              PM
+            </p>
+            <p>
+              <strong>Contact:</strong> info@coffeehaven.com | (555) 123-4567
+            </p>
+          </div>
+          <div class="social-icons mt-4">
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-coffee text-white py-4 bg-black">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5>Caféluxe</h5>
+            <p>Your daily dose of happiness in a cup.</p>
+          </div>
+          <div class="col-md-4">
+            <h5>Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#menu" class="text-white">Menu</a></li>
+              <li><a href="#about" class="text-white">About</a></li>
+              <li><a href="#contact" class="text-white">Contact</a></li>
+              <li><a href="#shop" class="text-white">Shop</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Follow Us</h5>
+            <a href="#" class="text-white me-2"
+              ><i class="fab fa-facebook"></i
+            ></a>
+            <a href="#" class="text-white me-2"
+              ><i class="fab fa-twitter"></i
+            ></a>
+            <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <hr />
+        <p class="text-center">&copy; 2025 Caféluxe. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
